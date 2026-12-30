@@ -1,0 +1,8 @@
+export const offset=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA');};
+export const demo=()=>{
+  const batches=[['Paracetamol 500mg',120,18,25,300],['Cetirizine 10mg',80,12,20,200],['ORS Sachet',8,14,21,150],['Vitamin C Tablets',60,45,70,240],['Antiseptic Liquid',25,60,85,400],['Digital Thermometer',6,120,199,700],['Cough Syrup',30,65,95,-10],['Azithromycin 500mg',40,55,72,320],['Pantoprazole 40mg',90,30,48,280],['Vitamin D3 Capsules',50,90,130,360],['Antacid Gel',35,70,99,220],['Bandage Roll',75,15,25,900],['BP Monitor',12,900,1350,1000],['Baby Diapers Pack',28,240,299,600],['Hand Sanitizer',65,35,55,450],['Ashwagandha Tablets',55,90,140,500],['Chyawanprash 500g',32,160,230,420],['Tulsi Drops',48,70,110,600],['Aloe Vera Gel',40,65,120,480],['Protein Powder 400g',18,420,560,300],['Glucose Powder',70,35,55,380],['Multivitamin Syrup',26,80,125,340],['Calcium Tablets',60,75,115,520],['Sunscreen SPF 50',30,180,275,450],['Moisturising Lotion',44,110,175,560],['Antifungal Powder',8,55,90,400],['Medicated Soap',90,28,45,700],['Knee Support',15,210,340,1200],['Crepe Bandage',52,45,80,900],['Walking Stick',6,240,380,1500],['Toothpaste Sensitive',65,70,105,540],['Mouthwash 250ml',34,85,135,460],['Soft Toothbrush',0,18,35,900]]
+    .map(([name,qty,cost,price,exp],i)=>({id:i+1,name,qty,bought:qty+10,cost,price,expiry:offset(exp)}));
+  const sales=[[0,4,'Demo customer A',true,0],[1,2,'',true,0],[3,1,'Demo customer B',false,0],[4,2,'',true,-1],[0,6,'Demo customer C',true,-2],[5,1,'Demo customer D',true,-3]]
+    .map(([b,qty,customer,paid,when],i)=>{const x=batches[b];return {id:100+i,batch:x.id,name:x.name,qty,total:qty*x.price,profit:qty*(x.price-x.cost),customer,paid,date:offset(when)};});
+  return {batches,sales};
+};

@@ -1,0 +1,41 @@
+.pg{text-align:center}
+.pg-head{position:relative;overflow:hidden;text-align:left;background-size:200% 200%;animation:pgflow 10s ease-in-out infinite alternate}
+.pg-head h1,.pg-head>p{position:relative;z-index:1;animation:pgin .8s both}.pg-head>p{animation-delay:.15s}
+.pg-head h1{text-wrap:balance}
+.pg-float span{position:absolute;right:calc(4% + var(--n)*9%);top:calc(18% + var(--n)*17% - var(--n)*var(--n)*3%);font-size:clamp(28px,4vw,54px);opacity:.9;animation:pgbob 4s ease-in-out calc(var(--n)*-1s) infinite alternate}
+.pg-title{margin:56px 0 24px;font-size:clamp(24px,3.4vw,38px);color:#0b4f4a}
+.pg-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;text-align:left}
+.pg-card{padding:24px;border-radius:24px;background:#fff;border:1px solid #d6ebe5;box-shadow:0 16px 36px #0b4f4a1a}
+.pg-card span{display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:#eaf7f3;font-size:26px;transition:rotate .3s,scale .3s}
+.pg-card:hover{border-color:#0f8a78;box-shadow:0 24px 48px #0b4f4a33}.pg-card:hover span{rotate:-12deg;scale:1.15}
+.pg-card h3{margin:14px 0 6px;font-size:17px;color:#0b4f4a}.pg-card p{margin:0;color:#4d6763}
+.pg .rv{opacity:0;translate:0 36px;transition:opacity .7s calc(var(--n,0)*.12s),translate .7s calc(var(--n,0)*.12s),border-color .3s,box-shadow .3s}
+.pg .rv.in{opacity:1;translate:0 0}
+.pg-marquee{overflow:hidden;padding:8px 0;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.pg-marquee div{display:flex;width:max-content;animation:pgroll 30s linear infinite}.pg-marquee:hover div{animation-play-state:paused}
+.pg-marquee span{margin-right:14px;padding:12px 20px;border-radius:999px;background:#fff;border:1px solid #d6ebe5;font-weight:700;white-space:nowrap}
+.pg-link{font-weight:800;color:#0f8a78;text-decoration:underline;text-underline-offset:4px}
+.pg-line{position:relative;list-style:none;max-width:760px;margin:0 auto;padding:0;text-align:left}
+.pg-line::before{content:'';position:absolute;left:27px;top:20px;bottom:20px;width:3px;background:linear-gradient(#0f8a78,#ff7a59);transform-origin:top;animation:pgline 1.8s ease-out both}
+.pg-line li{position:relative;display:flex;gap:18px;margin-bottom:20px}.pg-line li::before{content:none}
+.pg-line b{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#0b4f4a;color:#fff;font-size:20px;box-shadow:0 0 0 6px #eaf7f3}
+.pg-line li>div{flex:1;padding:18px 22px;border-radius:22px;background:#fff;border:1px solid #d6ebe5;box-shadow:0 14px 30px #0b4f4a1a}
+.pg-line h3{margin:0 0 4px;font-size:18px;color:#0b4f4a}.pg-line p{margin:0;color:#4d6763}
+.pg-search{display:block;width:min(560px,100%);margin:32px auto 20px;padding:15px 22px;border:1px solid #c9d8d3;border-radius:999px;background:#fff;font:400 16px Manrope,system-ui,sans-serif;box-shadow:0 14px 30px #0b4f4a1a}
+.pg-faq details{margin-bottom:12px;animation:pgin .5s calc(var(--n)*.07s) both}
+.pg-faq details[open] p{animation:pgin .4s both}
+.pg-faq summary{list-style:none;display:flex;justify-content:space-between;gap:12px}
+.pg-faq summary::after{content:'+';font-size:22px;line-height:1;transition:rotate .3s}.pg-faq details[open] summary::after{rotate:45deg}
+.pg-cta{margin-top:56px;padding:40px 24px;border-radius:28px;color:#fff;background:linear-gradient(120deg,#0b4f4a,#0f8a78)}
+.pg-cta h2{margin:0 0 20px;color:#fff;font-size:clamp(22px,3vw,34px)}
+.pg-cta a{display:inline-block;padding:14px 30px;border-radius:999px;background:#ff7a59;color:#2b0d05;font-weight:800;animation:pgpulse 2s infinite}
+@keyframes pgin{from{opacity:0;translate:0 18px}}
+@keyframes pgflow{to{background-position:100% 100%}}
+@keyframes pgbob{to{translate:0 -16px;rotate:10deg}}
+@keyframes pgroll{to{transform:translateX(-50%)}}
+@keyframes pgline{from{transform:scaleY(0)}}
+@keyframes pgpulse{0%{box-shadow:0 0 0 0 #ff7a59aa}100%{box-shadow:0 0 0 16px #ff7a5900}}
+@media(max-width:1000px){.pg-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.pg-float{display:none}}
+@media(max-width:520px){.pg-cards{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.pg .rv{opacity:1;translate:none;transition:none}}

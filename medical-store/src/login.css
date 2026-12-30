@@ -1,0 +1,21 @@
+.gl{position:relative;overflow:hidden;display:grid;place-items:center;width:min(1200px,94vw);min-height:520px;margin:0 auto;padding:40px 16px}
+.gl-card{position:relative;width:min(440px,100%);padding:clamp(22px,5vw,36px);color:#eaf6fb;border:1px solid #ffffff33;border-radius:26px;background:linear-gradient(145deg,#0f2b36ee,#06121aee);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 24px 50px #0b4f4a4d,inset 0 1px 0 #ffffff40;animation:glin .7s both}
+.gl-card::before,.gl-card::after{content:'';position:absolute;width:58px;height:58px;border:1px solid #ffffff4d;background:#0f2b3666;border-radius:12px}
+.gl-card::before{left:-9px;top:-9px;clip-path:polygon(0 0,100% 0,0 100%)}
+.gl-card::after{right:-9px;bottom:-9px;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.gl-card h1{max-width:none;margin:0;font:800 clamp(26px,6vw,34px)/1.2 Manrope,system-ui,sans-serif;color:#fff;text-shadow:none}
+.gl-card h1 em{font-style:normal;color:#38d5ff}
+.gl-card .gl-sub{margin:4px 0 22px;font-size:13px;color:#a9c3ce}
+.gl-card label{display:block;margin:14px 0 6px;font-size:13px;font-weight:700}
+.gl-field{display:flex;align-items:center;gap:10px;padding:0 12px;border:1px solid #ffffff26;border-radius:12px;background:#ffffff0f;transition:border-color .2s,box-shadow .2s}
+.gl-field:focus-within{border-color:#38d5ff;box-shadow:0 0 0 3px #38d5ff33}
+.gl-field svg{flex:none;width:18px;height:18px;fill:none;stroke:#9fbac6;stroke-width:1.7}
+.gl-card .gl-field input{flex:1;min-width:0;padding:13px 0;border:0;outline:0;background:none;color:#fff;font:400 16px Manrope,system-ui,sans-serif;box-shadow:none}
+.gl-field input::placeholder{color:#7d97a3}
+.gl-field input:-webkit-autofill{-webkit-text-fill-color:#fff;transition:background-color 9999s}
+.gl .gl-card .gl-eye[type=button]{display:grid;margin:0;padding:6px;background:none;border:0;box-shadow:none;cursor:pointer}
+.gl .gl-card .gl-go[type=submit]{width:100%;margin:24px 0 0;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,#22d3ee,#0ea5e9);color:#032330;font-weight:800;font-size:15px;box-shadow:0 10px 30px #22d3ee66;cursor:pointer}
+.gl-card .gl-error{margin:14px 0 0;color:#ff9b9b;font-size:13px}
+.gl-card .gl-back{margin:18px 0 0;text-align:center;font-size:13px}.gl-back a{color:#7fdcff;font-weight:700}
+@keyframes glin{from{opacity:0;translate:0 28px}}
+@media(max-width:520px){.gl{min-height:480px;padding:28px 14px}}
